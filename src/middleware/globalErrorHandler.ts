@@ -1,11 +1,11 @@
-import { Request, Response, NextFunction } from 'express';
-import { ZodError } from 'zod';
+import { NextFunction, Request, Response } from 'express';
 import mongoose from 'mongoose';
-import { handleZodError } from '../utils/handleZodError';
-import { handleMongooseValidationError } from '../utils/handleMongooseValidationError';
+import { ZodError } from 'zod';
+import { handleJavaScriptError } from '../utils/handleJavaScriptError';
 import { handleMongooseCastError } from '../utils/handleMongooseCastError';
 import { handleMongooseDuplicateError } from '../utils/handleMongooseDuplicateError';
-import { handleJavaScriptError } from '../utils/handleJavaScriptError';
+import { handleMongooseValidationError } from '../utils/handleMongooseValidationError';
+import { handleZodError } from '../utils/handleZodError';
 
 export const globalErrorHandler = (
     err: any,
