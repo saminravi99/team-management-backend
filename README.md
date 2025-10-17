@@ -22,16 +22,19 @@ Backend API for the Team Management application built with Node.js, Express, Mon
 ## Installation
 
 1. Install dependencies:
+
 ```bash
 npm install
 ```
 
 2. Create a `.env` file based on `.env.example`:
+
 ```bash
 cp .env.example .env
 ```
 
 3. Update the `.env` file with your MongoDB connection string:
+
 ```
 PORT=5000
 MONGODB_URI=mongodb://localhost:27017/team-management
@@ -41,11 +44,13 @@ NODE_ENV=development
 ## Running the Application
 
 ### Development Mode
+
 ```bash
 npm run dev
 ```
 
 ### Production Mode
+
 ```bash
 npm run build
 npm start

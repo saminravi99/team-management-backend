@@ -1,11 +1,11 @@
 import { Router } from 'express';
 import {
-  getAllTeams,
-  getTeamById,
-  createTeam,
-  updateTeam,
-  deleteTeam,
-  updateTeamStatus,
+    createTeam,
+    deleteTeam,
+    getAllTeams,
+    getTeamById,
+    updateTeam,
+    updateTeamStatus,
 } from '../controllers/teamController';
 import { validateRequest } from '../middleware/validateRequest';
 import { teamSchema } from '../schemas/teamSchema';
