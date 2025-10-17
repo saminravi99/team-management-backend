@@ -1,14 +1,13 @@
 import { NextFunction, Request, Response } from 'express';
 import * as teamService from '../services/team.service';
 import { catchAsync } from '../utils/catchAsync';
+import { sendErrorResponse } from '../utils/sendErrorResponse';
+import { sendResponse } from '../utils/sendResponse';
 
 export const getAllTeams = catchAsync(
     async (req: Request, res: Response, next: NextFunction) => {
         const teams = await teamService.getAllTeamsFromDB();
-        res.json({
-            success: true,
-            data: teams,
-        });
+        sendResponse(res, 200, teams);
     }
 );
 
@@ -16,26 +15,16 @@ export const getTeamById = catchAsync(
     async (req: Request, res: Response, next: NextFunction) => {
         const team = await teamService.getTeamByIdFromDB(req.params.id);
         if (!team) {
-            return res.status(404).json({
-                success: false,
-                message: 'Team not found',
-            });
+            return sendErrorResponse(res, 404, 'Team not found');
         }
-        res.json({
-            success: true,
-            data: team,
-        });
+        sendResponse(res, 200, team);
     }
 );
 
 export const createTeam = catchAsync(
     async (req: Request, res: Response, next: NextFunction) => {
         const team = await teamService.createTeamInDB(req.body);
-        res.status(201).json({
-            success: true,
-            data: team,
-            message: 'Team created successfully',
-        });
+        sendResponse(res, 201, team, 'Team created successfully');
     }
 );
 
@@ -43,16 +32,9 @@ export const updateTeam = catchAsync(
     async (req: Request, res: Response, next: NextFunction) => {
         const team = await teamService.updateTeamInDB(req.params.id, req.body);
         if (!team) {
-            return res.status(404).json({
-                success: false,
-                message: 'Team not found',
-            });
+            return sendErrorResponse(res, 404, 'Team not found');
         }
-        res.json({
-            success: true,
-            data: team,
-            message: 'Team updated successfully',
-        });
+        sendResponse(res, 200, team, 'Team updated successfully');
     }
 );
 
@@ -60,15 +42,9 @@ export const deleteTeam = catchAsync(
     async (req: Request, res: Response, next: NextFunction) => {
         const team = await teamService.deleteTeamFromDB(req.params.id);
         if (!team) {
-            return res.status(404).json({
-                success: false,
-                message: 'Team not found',
-            });
+            return sendErrorResponse(res, 404, 'Team not found');
         }
-        res.json({
-            success: true,
-            message: 'Team deleted successfully',
-        });
+        sendResponse(res, 200, undefined, 'Team deleted successfully');
     }
 );
 
@@ -80,16 +56,9 @@ export const updateTeamStatus = catchAsync(
         const team = await teamService.updateTeamStatusInDB(id, field, status);
 
         if (!team) {
-            return res.status(404).json({
-                success: false,
-                message: 'Team not found',
-            });
+            return sendErrorResponse(res, 404, 'Team not found');
         }
 
-        res.json({
-            success: true,
-            data: team,
-            message: 'Team status saved',
-        });
+        sendResponse(res, 200, team, 'Team status saved');
     }
 );
