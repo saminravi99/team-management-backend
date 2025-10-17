@@ -6,7 +6,7 @@ import {
     getTeamById,
     updateTeam,
     updateTeamStatus,
-} from '../controllers/teamController';
+} from '../controllers/team.controller';
 import { validateRequest } from '../middleware/validateRequest';
 import { teamSchema } from '../schemas/teamSchema';
 
