@@ -1,5 +1,5 @@
 import { Express } from 'express';
-import teamRoutes from './teamRoutes';
+import teamRoutes from './team.routes';
 
 interface Route {
     path: string;
@@ -11,11 +11,6 @@ const routes: Route[] = [
         path: '/api/teams',
         router: teamRoutes,
     },
-    // Add more routes here as the application grows
-    // {
-    //     path: '/api/users',
-    //     router: userRoutes,
-    // },
 ];
 
 export const initializeRoutes = (app: Express) => {
