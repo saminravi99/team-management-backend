@@ -1,5 +1,5 @@
 import mongoose, { Schema } from 'mongoose';
-import { ITeam, ApprovalStatus } from '../interfaces/team.interface';
+import { ApprovalStatus, ITeam } from '../interfaces/team.interface';
 
 const TeamMemberSchema = new Schema({
     name: { type: String, required: true },

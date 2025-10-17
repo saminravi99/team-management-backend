@@ -1,5 +1,5 @@
-import type { ITeam } from '../models/Team';
-import Team from '../models/Team';
+import type { ITeam } from '../interfaces/team.interface';
+import Team from '../models/team.model';
 
 export const getAllTeamsFromDB = async () => {
     return await Team.find().sort({ createdAt: -1 });
