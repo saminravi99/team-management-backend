@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
+import { StatusCodes } from 'http-status-codes';
 import mongoose from 'mongoose';
 import { ZodError } from 'zod';
 import { handleJavaScriptError } from '../utils/handleJavaScriptError';
@@ -16,7 +17,7 @@ export const globalErrorHandler = (
 ) => {
     console.error('Error:', err);
 
-    let statusCode = 500;
+    let statusCode = StatusCodes.INTERNAL_SERVER_ERROR;
     let message = 'Internal server error';
     let errors: any[] | undefined;
 

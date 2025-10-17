@@ -1,3 +1,5 @@
+import { StatusCodes } from 'http-status-codes';
+
 interface FormattedError {
     statusCode: number;
     message: string;
@@ -6,7 +8,7 @@ interface FormattedError {
 
 export const handleMongooseCastError = (error: any): FormattedError => {
     return {
-        statusCode: 400,
+        statusCode: StatusCodes.BAD_REQUEST,
         message: `Invalid ${error.path}: ${error.value}`,
     };
 };

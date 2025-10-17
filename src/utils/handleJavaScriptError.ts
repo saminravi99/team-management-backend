@@ -1,3 +1,5 @@
+import { StatusCodes } from 'http-status-codes';
+
 interface FormattedError {
     statusCode: number;
     message: string;
@@ -5,7 +7,7 @@ interface FormattedError {
 
 export const handleJavaScriptError = (error: Error): FormattedError => {
     return {
-        statusCode: 500,
+        statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
         message: error.message || 'Internal server error',
     };
 };

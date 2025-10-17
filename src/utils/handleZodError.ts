@@ -1,3 +1,4 @@
+import { StatusCodes } from 'http-status-codes';
 import { ZodError } from 'zod';
 
 interface FormattedError {
@@ -13,7 +14,7 @@ export const handleZodError = (error: ZodError): FormattedError => {
     }));
 
     return {
-        statusCode: 400,
+        statusCode: StatusCodes.BAD_REQUEST,
         message: 'Validation error',
         errors,
     };

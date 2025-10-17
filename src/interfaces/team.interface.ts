@@ -19,6 +19,4 @@ export interface ITeam extends Document {
     teamMembers: ITeamMember[];
     approvedByManager: ApprovalStatus;
     approvedByDirector: ApprovalStatus;
-    createdAt: Date;
-    updatedAt: Date;
 }

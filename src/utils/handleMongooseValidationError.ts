@@ -1,3 +1,4 @@
+import { StatusCodes } from 'http-status-codes';
 import mongoose from 'mongoose';
 
 interface FormattedError {
@@ -15,7 +16,7 @@ export const handleMongooseValidationError = (
     }));
 
     return {
-        statusCode: 400,
+        statusCode: StatusCodes.BAD_REQUEST,
         message: 'Validation error',
         errors,
     };

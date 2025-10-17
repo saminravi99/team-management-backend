@@ -1,3 +1,5 @@
+import { StatusCodes } from 'http-status-codes';
+
 interface FormattedError {
     statusCode: number;
     message: string;
@@ -9,7 +11,7 @@ export const handleMongooseDuplicateError = (error: any): FormattedError => {
     const value = error.keyValue[field];
 
     return {
-        statusCode: 400,
+        statusCode: StatusCodes.BAD_REQUEST,
         message: `Duplicate value for ${field}: ${value}. Please use another value.`,
     };
 };

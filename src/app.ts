@@ -6,7 +6,6 @@ import { initializeRoutes } from './routes';
 
 const app: Express = express();
 
-// Middleware
 app.use(cors({
     origin: [
         'http://localhost:5173',
@@ -16,15 +15,12 @@ app.use(cors({
 }));
 app.use(express.json());
 
-// Health check route
 app.get('/', (req, res) => {
     res.json({ message: 'Team Management API' });
 });
 
-// Initialize all routes
 initializeRoutes(app);
 
-// Error handling middleware
 app.use(notFound);
 app.use(globalErrorHandler);
 

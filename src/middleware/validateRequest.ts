@@ -4,7 +4,7 @@ import { z } from 'zod';
 export const validateRequest = (schema: z.ZodSchema) => {
     return (req: Request, res: Response, next: NextFunction) => {
         try {
-            schema.parse(req.body);
+            req.body = schema.parse(req.body);
             next();
         } catch (error) {
             next(error);

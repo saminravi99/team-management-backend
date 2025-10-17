@@ -15,10 +15,10 @@ export const teamZodSchema = z.object({
         .array(teamMemberZodSchema)
         .min(1, 'At least one team member is required'),
     approvedByManager: z
-        .nativeEnum(ApprovalStatus)
+        .enum(ApprovalStatus)
         .default(ApprovalStatus.NO_ACTION),
     approvedByDirector: z
-        .nativeEnum(ApprovalStatus)
+        .enum(ApprovalStatus)
         .default(ApprovalStatus.NO_ACTION),
 });
 
