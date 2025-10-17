@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const teamController_1 = require("../controllers/teamController");
+const validateRequest_1 = require("../middleware/validateRequest");
+const teamSchema_1 = require("../schemas/teamSchema");
+const router = (0, express_1.Router)();
+router.get('/', teamController_1.getAllTeams);
+router.get('/:id', teamController_1.getTeamById);
+router.post('/', (0, validateRequest_1.validateRequest)(teamSchema_1.teamSchema), teamController_1.createTeam);
+router.put('/:id', (0, validateRequest_1.validateRequest)(teamSchema_1.teamSchema), teamController_1.updateTeam);
+router.patch('/:id/status', teamController_1.updateTeamStatus);
+router.delete('/:id', teamController_1.deleteTeam);
+exports.default = router;
