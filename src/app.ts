@@ -7,7 +7,13 @@ import { initializeRoutes } from './routes';
 const app: Express = express();
 
 // Middleware
-app.use(cors());
+app.use(cors({
+    origin: [
+        'http://localhost:5173',
+        /\.vercel\.app$/
+    ],
+    credentials: true
+}));
 app.use(express.json());
 
 // Health check route

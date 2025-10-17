@@ -6,6 +6,7 @@ import { handleMongooseCastError } from '../utils/handleMongooseCastError';
 import { handleMongooseDuplicateError } from '../utils/handleMongooseDuplicateError';
 import { handleMongooseValidationError } from '../utils/handleMongooseValidationError';
 import { handleZodError } from '../utils/handleZodError';
+import { sendErrorResponse } from '../utils/sendErrorResponse';
 
 export const globalErrorHandler = (
     err: any,
@@ -19,47 +20,29 @@ export const globalErrorHandler = (
     let message = 'Internal server error';
     let errors: any[] | undefined;
 
-    // Handle Zod validation errors
     if (err instanceof ZodError) {
         const formattedError = handleZodError(err);
         statusCode = formattedError.statusCode;
         message = formattedError.message;
         errors = formattedError.errors;
-    }
-    // Handle Mongoose validation errors
-    else if (err instanceof mongoose.Error.ValidationError) {
+    } else if (err instanceof mongoose.Error.ValidationError) {
         const formattedError = handleMongooseValidationError(err);
         statusCode = formattedError.statusCode;
         message = formattedError.message;
         errors = formattedError.errors;
-    }
-    // Handle Mongoose cast errors (invalid ObjectId)
-    else if (err instanceof mongoose.Error.CastError) {
+    } else if (err instanceof mongoose.Error.CastError) {
         const formattedError = handleMongooseCastError(err);
         statusCode = formattedError.statusCode;
         message = formattedError.message;
-    }
-    // Handle Mongoose duplicate key errors
-    else if (err.code === 11000) {
+    } else if (err.code === 11000) {
         const formattedError = handleMongooseDuplicateError(err);
         statusCode = formattedError.statusCode;
         message = formattedError.message;
-    }
-    // Handle JavaScript native errors
-    else if (err instanceof Error) {
+    } else if (err instanceof Error) {
         const formattedError = handleJavaScriptError(err);
         statusCode = formattedError.statusCode;
         message = formattedError.message;
     }
-    // Default error response
-    else {
-        statusCode = 500;
-        message = 'Internal server error';
-    }
 
-    res.status(statusCode).json({
-        success: false,
-        message,
-        ...(errors && { errors }),
-    });
+    sendErrorResponse(res, statusCode, message, errors);
 };
