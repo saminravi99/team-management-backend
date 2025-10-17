@@ -1,8 +1,8 @@
-import express, { Express } from 'express';
 import cors from 'cors';
-import { initializeRoutes } from './routes';
+import express, { Express } from 'express';
 import { globalErrorHandler } from './middleware/globalErrorHandler';
 import { notFound } from './middleware/notFound';
+import { initializeRoutes } from './routes';
 
 const app: Express = express();
 
