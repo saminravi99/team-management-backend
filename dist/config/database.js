@@ -4,10 +4,11 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 const mongoose_1 = __importDefault(require("mongoose"));
+const env_1 = require("./env");
 const connectDB = async () => {
     try {
-        const conn = await mongoose_1.default.connect(process.env.MONGODB_URI);
-        console.log(`MongoDB Connected: ${conn.connection.host}`);
+        const connection = await mongoose_1.default.connect(env_1.env.MONGODB_URI);
+        console.log(`MongoDB Connected: ${connection.connection.host}`);
     }
     catch (error) {
         console.error('Error connecting to MongoDB:', error);

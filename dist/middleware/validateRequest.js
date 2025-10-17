@@ -4,7 +4,7 @@ exports.validateRequest = void 0;
 const validateRequest = (schema) => {
     return (req, res, next) => {
         try {
-            schema.parse(req.body);
+            req.body = schema.parse(req.body);
             next();
         }
         catch (error) {
